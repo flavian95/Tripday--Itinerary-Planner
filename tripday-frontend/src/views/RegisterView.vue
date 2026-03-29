@@ -24,7 +24,10 @@
 
 <script setup>
 import { reactive } from 'vue'
-import axios from 'axios'
+import { useRouter } from 'vue-router'
+import api from '../services/api'
+
+const router = useRouter()
 
 const form = reactive({
   firstName: '',
@@ -36,10 +39,16 @@ const form = reactive({
 
 const handleRegister = async () => {
   try {
-    await axios.post('http://127.0.0.1:8000/api/auth/register', form)
-    alert('User registered successfully!')
-  } catch (error) {
-    alert('Registration failed')
+    const res = await api.post('/register', form)
+
+    // 🔥 STORE TOKEN
+    localStorage.setItem('token', res.data.token)
+    localStorage.setItem('user', JSON.stringify(res.data.user))
+
+    alert('Registered!')
+    router.push('/')
+  } catch (err) {
+    alert(err.response?.data?.message || 'Error')
   }
 }
 </script>

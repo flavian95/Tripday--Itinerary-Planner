@@ -27,17 +27,39 @@
       </div>
 
       <a href="#">My Trips</a>
-      <a href="#">Login</a>
-      <router-link to="/register">Register</router-link>
+      
+      <template v-if="!isAuthenticated">
+        <router-link to="/login">Login</router-link>
+        <router-link to="/register">Register</router-link>
+      </template>
+
+      <template v-else>
+        <router-link to="/dashboard">My Profile</router-link>
+        <a href="#" @click.prevent="handleLogout">Logout</a>
+      </template>
+
     </div>
   </nav>
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
+import { useRouter } from 'vue-router'
+import api from '../services/api' // 👈 Import your API service
 
+const router = useRouter()
 const selectedLanguage = ref('English')
 const selectedCurrency = ref('RON (lei)')
+
+// Start as false, we will check in a second
+const isAuthenticated = ref(false)
+
+// When the navbar loads, check if they have a token
+onMounted(() => {
+  if (localStorage.getItem('token')) {
+    isAuthenticated.value = true
+  }
+})
 
 const setLanguage = (lang) => {
   selectedLanguage.value = lang
@@ -46,9 +68,37 @@ const setLanguage = (lang) => {
 const setCurrency = (currency) => {
   selectedCurrency.value = currency
 }
+
+const handleLogout = async () => {
+  try {
+    const token = localStorage.getItem('token')
+    
+    // If we have a token, tell Laravel to delete it from the database
+    if (token) {
+      await api.post('/logout', {}, {
+        headers: {
+          Authorization: `Bearer ${token}` // 👈 Pass the token to the bouncer
+        }
+      })
+    }
+  } catch (error) {
+    console.error('Backend logout failed:', error)
+  } finally {
+    // 🧹 ALWAYS do this, even if the backend request fails (e.g. server is down)
+    localStorage.removeItem('token')
+    localStorage.removeItem('user') // Good practice to clear the user data too!
+    isAuthenticated.value = false
+
+    alert('Logged out!')
+    
+    // Redirect to login page
+    router.push('/')
+  }
+}
 </script>
 
 <style>
+/* Your existing styles remain exactly the same */
 .navbar {
   display: flex;
   justify-content: space-between;
