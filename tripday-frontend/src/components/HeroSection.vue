@@ -1,11 +1,13 @@
 <template>
   <div class="hero">
     <div class="overlay">
-      <h1 class="header">Explore day trip itineraries from your city</h1>
+        <div class="hero-container">
+      <h1 class="header">{{ $t('hero.explore') }}</h1>
 
       <div class="search-box">
-        <input class="hero-input" type="text" placeholder="Your City" />
-        <button class="btn-hero">Search</button>
+        <input class="hero-input" type="text" :placeholder="$t('hero.cityPlaceholder')" />
+        <button class="btn-hero">{{ $t('hero.search') }}</button>
+      </div>
       </div>
     </div>
   </div>
@@ -29,6 +31,17 @@
   align-items: center;
   background: rgba(0, 0, 0, 0.5);
   color: white;
+}
+
+.hero-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 0 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .header{

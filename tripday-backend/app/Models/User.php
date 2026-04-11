@@ -39,13 +39,13 @@ class User extends Authenticatable
         ];
     }
 
-    // public function trips(): HasMany
-    // {
-    //     return $this->hasMany(Trip::class, 'UserId');
-    // }
+    public function trips(): HasMany
+    {
+        return $this->hasMany(Trip::class, 'UserId');
+    }
 
-    // public function preferences(): HasMany
-    // {
-    //     return $this->hasMany(UserPreference::class, 'UserId');
-    // }
+    public function preferences(): HasMany
+    {
+        return $this->hasMany(UserPreference::class, 'UserId');
+    }
 }

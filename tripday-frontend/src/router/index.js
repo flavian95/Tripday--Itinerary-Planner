@@ -5,12 +5,18 @@ import HomeView from '../views/HomeView.vue'
 import RegisterView from '../views/RegisterView.vue'
 import LoginView from '../views/LoginView.vue'
 import DashboardView from '../views/DashboardView.vue'
+import TermsView from '../views/TermsView.vue'
+import PrivacyView from '../views/PrivacyView.vue'
+import CookiesView from '../views/CookiesView.vue'
 
 const routes = [
   { path: '/', component: HomeView },
   { path: '/register', component: RegisterView },
   { path: '/login', component: LoginView },
-  { path: '/dashboard', component: DashboardView }
+  { path: '/dashboard', component: DashboardView },
+  { path: '/terms', component: TermsView },
+  { path: '/privacy', component: PrivacyView },
+  { path: '/cookies', component: CookiesView }
 ]
 
 const router = createRouter({

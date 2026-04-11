@@ -1,43 +1,32 @@
 
 <template>
   <nav class="navbar">
-    <div class="logo">
-      <img src="../assets/images/logo.png" alt="Tripday Logo" class="logo-img">
-    </div>
+    <div class="navbar-content">
+      <router-link to="/" class="logo">
+        <img src="../assets/images/logo.png" alt="Tripday Logo" class="logo-img">
+      </router-link>
 
-    <div class="links">
-
-      <div class="dropdown">
-        <button class="dropbtn">{{ selectedLanguage }}</button>
-        <div class="dropdown-content">
-          <a @click="setLanguage('English')">English</a>
-          <a @click="setLanguage('Română')">Română</a>
+      <div class="links">
+        <div class="dropdown">
+          <button class="dropbtn">{{ selectedLanguage }}</button>
+          <div class="dropdown-content">
+            <a @click="setLanguage('English')">English</a>
+            <a @click="setLanguage('Română')">Română</a>
+          </div>
         </div>
+
+        <a href="#">{{ $t('navbar.myTrips') }}</a>
+        
+        <template v-if="!isAuthenticated">
+          <router-link to="/login">{{ $t('navbar.login') }}</router-link>
+          <router-link to="/register">{{ $t('navbar.register') }}</router-link>
+        </template>
+
+        <template v-else>
+          <router-link to="/dashboard">{{ $t('navbar.profile') }}</router-link>
+          <a href="#" @click.prevent="handleLogout">{{ $t('navbar.logout') }}</a>
+        </template>
       </div>
-
-      <div class="dropdown">
-        <button class="dropbtn">{{ selectedCurrency }}</button>
-        <div class="dropdown-content">
-          <a @click="setCurrency('RON (lei)')">RON (lei)</a>
-          <a @click="setCurrency('EUR (€)')">EUR (€)</a>
-          <a @click="setCurrency('USD ($)')">USD ($)</a>
-          <a @click="setCurrency('GBP (£)')">GBP (£)</a>
-          <a @click="setCurrency('CHF (Fr)')">CHF (Fr)</a>
-        </div>
-      </div>
-
-      <a href="#">My Trips</a>
-      
-      <template v-if="!isAuthenticated">
-        <router-link to="/login">Login</router-link>
-        <router-link to="/register">Register</router-link>
-      </template>
-
-      <template v-else>
-        <router-link to="/dashboard">My Profile</router-link>
-        <a href="#" @click.prevent="handleLogout">Logout</a>
-      </template>
-
     </div>
   </nav>
 </template>
@@ -45,66 +34,77 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
-import api from '../services/api' // 👈 Import your API service
+import api from '../services/api'
+import { useI18n } from 'vue-i18n'
 
 const router = useRouter()
 const selectedLanguage = ref('English')
-const selectedCurrency = ref('RON (lei)')
-
-// Start as false, we will check in a second
+const { locale } = useI18n()
 const isAuthenticated = ref(false)
 
-// When the navbar loads, check if they have a token
-onMounted(() => {
-  if (localStorage.getItem('token')) {
-    isAuthenticated.value = true
-  }
-})
-
 const setLanguage = (lang) => {
-  selectedLanguage.value = lang
-}
-
-const setCurrency = (currency) => {
-  selectedCurrency.value = currency
+  if (lang === 'English') {
+    locale.value = 'en'
+    selectedLanguage.value = 'English'
+  } else {
+    locale.value = 'ro'
+    selectedLanguage.value = 'Română'
+  }
+  localStorage.setItem('lang', locale.value)
 }
 
 const handleLogout = async () => {
   try {
     const token = localStorage.getItem('token')
-    
-    // If we have a token, tell Laravel to delete it from the database
     if (token) {
       await api.post('/logout', {}, {
-        headers: {
-          Authorization: `Bearer ${token}` // 👈 Pass the token to the bouncer
-        }
+        headers: { Authorization: `Bearer ${token}` }
       })
     }
   } catch (error) {
     console.error('Backend logout failed:', error)
   } finally {
-    // 🧹 ALWAYS do this, even if the backend request fails (e.g. server is down)
     localStorage.removeItem('token')
-    localStorage.removeItem('user') // Good practice to clear the user data too!
+    localStorage.removeItem('user')
     isAuthenticated.value = false
-
     alert('Logged out!')
-    
-    // Redirect to login page
     router.push('/')
   }
 }
+
+onMounted(() => {
+  const savedLang = localStorage.getItem('lang')
+  if (savedLang === 'ro') {
+    selectedLanguage.value = 'Română'
+    locale.value = 'ro'
+  } else {
+    selectedLanguage.value = 'English'
+    locale.value = 'en'
+  }
+
+  if (localStorage.getItem('token')) {
+    isAuthenticated.value = true
+  }
+})
 </script>
 
-<style>
-/* Your existing styles remain exactly the same */
+<style scoped>
 .navbar {
-  display: flex;
-  justify-content: space-between;
-  padding: 15px 40px;
+  width: 100%;
   background: white;
   border-bottom: 1px solid #eee;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .logo-img {
@@ -121,6 +121,11 @@ const handleLogout = async () => {
   text-decoration: none;
   color: #555;
   cursor: pointer;
+  font-weight: 500;
+}
+
+.links a:hover {
+  color: #000;
 }
 
 .dropdown {
@@ -134,6 +139,7 @@ const handleLogout = async () => {
   cursor: pointer;
   color: #555;
   font-size: 14px;
+  font-weight: 500;
 }
 
 .dropdown-content {
@@ -150,6 +156,7 @@ const handleLogout = async () => {
   display: block;
   padding: 10px;
   color: #333;
+  margin-left: 0; /* Reset margin for dropdown items */
 }
 
 .dropdown-content a:hover {
@@ -161,14 +168,53 @@ const handleLogout = async () => {
 }
 
 @media (max-width: 768px) {
-  .navbar {
+  /* Reduce vertical padding from 15px to 8px */
+  .navbar-content {
     flex-direction: column;
-    align-items: center;
+    gap: 8px; 
+    padding: 8px 15px; 
+  }
+
+  /* Slightly shrink logo to save more vertical space */
+  .logo-img {
+    max-width: 80px;
+  }
+
+  /* Keep links horizontal even on mobile to save height */
+  /* Or if you want them stacked, keep flex-direction: column but reduce gap */
+  .links {
+    flex-direction: row; 
+    gap: 15px;
+    justify-content: center;
+    width: 100%;
+  }
+
+  /* Tighten spacing between individual links */
+  .links a, .dropdown {
+    margin-left: 0;
+    font-size: 13px;
+  }
+
+/* @media (max-width: 768px) {
+  .navbar-content {
+    flex-direction: column;
+    gap: 15px;
+    padding: 8px 15px;
+  }
+
+  .logo-img {
+    max-width: 80px;
   }
 
   .links {
     flex-direction: column;
     gap: 10px;
   }
+
+  .links a, .dropdown {
+    margin-left: 0;
+  }
+
+} */
 }
 </style>

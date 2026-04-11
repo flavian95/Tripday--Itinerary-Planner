@@ -7,9 +7,13 @@
 
     <FeaturesSection />
 
-    <div class="content">
-      <h2>Popular Activities & Things To Do in Romania</h2>
-    </div>
+    <PromoSection />
+    
+    <TheDestinations />
+
+    <CategoriesPromoSection/>
+
+    <FooterSection />
   </div>
 </template>
 
@@ -18,17 +22,9 @@
 import Navbar from '../components/Nav-bar.vue'
 import HeroSection from '../components/HeroSection.vue'
 import FeaturesSection from '../components/FeaturesSection.vue'
+import TheDestinations from '../components/TheDestinations.vue'
+import PromoSection from '../components/PromoSection.vue'
+import CategoriesPromoSection from '../components/CategoriesPromoSection.vue'
+import FooterSection from '../components/FooterSection.vue'
 
 </script>
-
-<style>
-.content {
-  text-align: center;
-  padding: 40px 20px;
-}
-
-.content h2 {
-  font-size: 28px;
-  color: #444;
-}
-</style>
