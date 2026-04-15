@@ -14,8 +14,6 @@
             <a @click="setLanguage('Română')">Română</a>
           </div>
         </div>
-
-        <a href="#">{{ $t('navbar.myTrips') }}</a>
         
         <template v-if="!isAuthenticated">
           <router-link to="/login">{{ $t('navbar.login') }}</router-link>
@@ -23,6 +21,7 @@
         </template>
 
         <template v-else>
+          <a href="#">{{ $t('navbar.myTrips') }}</a>
           <router-link to="/dashboard">{{ $t('navbar.profile') }}</router-link>
           <a href="#" @click.prevent="handleLogout">{{ $t('navbar.logout') }}</a>
         </template>
@@ -101,7 +100,7 @@ onMounted(() => {
 .navbar-content {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 15px 20px;
+  padding: 5px 10px 5px 10px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -119,13 +118,13 @@ onMounted(() => {
 .links a {
   margin-left: 20px;
   text-decoration: none;
-  color: #555;
+  color: #18520C;
   cursor: pointer;
   font-weight: 500;
 }
 
 .links a:hover {
-  color: #000;
+  color: #042708;
 }
 
 .dropdown {
@@ -137,7 +136,7 @@ onMounted(() => {
   background: none;
   border: none;
   cursor: pointer;
-  color: #555;
+  color: 042708;
   font-size: 14px;
   font-weight: 500;
 }
@@ -155,8 +154,8 @@ onMounted(() => {
 .dropdown-content a {
   display: block;
   padding: 10px;
-  color: #333;
-  margin-left: 0; /* Reset margin for dropdown items */
+  color: #042708;
+  margin-left: 0;
 }
 
 .dropdown-content a:hover {
@@ -168,20 +167,16 @@ onMounted(() => {
 }
 
 @media (max-width: 768px) {
-  /* Reduce vertical padding from 15px to 8px */
   .navbar-content {
     flex-direction: column;
     gap: 8px; 
-    padding: 8px 15px; 
+    margin-bottom: 10px;
   }
 
-  /* Slightly shrink logo to save more vertical space */
   .logo-img {
     max-width: 80px;
   }
 
-  /* Keep links horizontal even on mobile to save height */
-  /* Or if you want them stacked, keep flex-direction: column but reduce gap */
   .links {
     flex-direction: row; 
     gap: 15px;
@@ -189,32 +184,9 @@ onMounted(() => {
     width: 100%;
   }
 
-  /* Tighten spacing between individual links */
   .links a, .dropdown {
     margin-left: 0;
     font-size: 13px;
   }
-
-/* @media (max-width: 768px) {
-  .navbar-content {
-    flex-direction: column;
-    gap: 15px;
-    padding: 8px 15px;
-  }
-
-  .logo-img {
-    max-width: 80px;
-  }
-
-  .links {
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .links a, .dropdown {
-    margin-left: 0;
-  }
-
-} */
 }
 </style>

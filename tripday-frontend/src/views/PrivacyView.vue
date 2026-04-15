@@ -146,5 +146,17 @@ ul {
   .page-title {
     font-size: 2rem;
   }
+
+   h3{
+     font-size: 1.6rem;
+  }
+
+  h2{
+     font-size: 1.5rem;
+  }
+
+  p, li{
+     font-size: 1rem;
+  }
 }
 </style>

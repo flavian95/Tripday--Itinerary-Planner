@@ -48,11 +48,6 @@ const fetchTopDestinations = async () => {
   }
 }
 
-// const handleCardClick = (id) => {
-//   // Redirects nowhere for now, as requested
-//   console.log(`Clicked destination ID: ${id}`)
-// }
-
 onMounted(() => {
   fetchTopDestinations()
 })
@@ -67,7 +62,7 @@ onMounted(() => {
 
 .section-title {
   text-align: center;
-  margin-bottom: 40px;
+  margin-bottom: 60px;
 }
 
 .section-title h2 {
@@ -109,12 +104,11 @@ onMounted(() => {
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0, 0, 0, 0.1); /* Adjust 0.4 to make it darker or lighter */
-  z-index: 1; /* Sits above the image */
+  background: rgba(0, 0, 0, 0.1);
+  z-index: 1; 
   pointer-events: none;
 }
 
-/* 2. Ensure the image stays at the bottom layer */
 .card-image img {
   width: 100%;
   height: 100%;
@@ -123,7 +117,6 @@ onMounted(() => {
   z-index: 0;
 }
 
-/* 3. Push the score tag to the top layer so the gray doesn't dull the yellow star */
 .score-tag {
   position: absolute;
   top: 10px;

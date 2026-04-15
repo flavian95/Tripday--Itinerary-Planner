@@ -5,13 +5,6 @@
       
       <hr class="divider">
 
-      <!-- <div class="footer-links">
-        <router-link to="/trip">{{ $t('footer.trip') }}</router-link>
-        <router-link to="/terms">{{ $t('footer.terms') }}</router-link>
-        <router-link to="/privacy">{{ $t('footer.privacy') }}</router-link>
-        <router-link to="/cookies">{{ $t('footer.cookies') }}</router-link>
-      </div> -->
-
       <div class="footer-links">
         <router-link 
           v-for="link in filteredLinks" 

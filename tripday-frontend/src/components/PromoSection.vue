@@ -28,8 +28,6 @@
 </template>
 
 <script setup>
-// No complex JS needed here! 
-// $t is globally available in the template because of your i18n setup.
 </script>
 
 <style scoped>
@@ -44,14 +42,12 @@
   padding: 0 20px;
 }
 
-/* Flexbox replaces Bootstrap's 'row' and 'align-items-center' */
 .promo-row {
   display: flex;
   align-items: center;
   gap: 40px;
 }
 
-/* 1. Make the wrapper RELATIVE so the absolute overlay stays inside it */
 .promo-image-wrapper {
   flex: 1;
   position: relative; 
@@ -61,7 +57,6 @@
   flex: 1;
 }
 
-/* 2. Position the overlay absolutely to cover the wrapper */
 .overlay {
   position: absolute;
   top: 0;
@@ -69,8 +64,8 @@
   width: 100%;
   height: 100%;
   background: rgba(0, 0, 0, 0.1);
-  border-radius: 8px; /* Match the image border-radius so it doesn't spill over the corners */
-  pointer-events: none; /* Allows clicks to pass through to the image if needed */
+  border-radius: 8px; 
+  pointer-events: none;
 }
 
 .promo-img {
@@ -94,7 +89,6 @@
   color: #777;
 }
 
-/* Mobile Responsiveness: Stack them on smaller screens */
 @media (max-width: 768px) {
   .promo-row {
     flex-direction: column;
@@ -102,7 +96,11 @@
   }
 
   .promo-title {
-    font-size: 2rem;
+    font-size: 1.5rem;
+  }
+
+  .promo-desc{
+    font-size: 1rem;
   }
 }
 </style>

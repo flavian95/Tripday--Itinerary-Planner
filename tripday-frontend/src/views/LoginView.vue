@@ -2,18 +2,22 @@
 <template>
   <div class="login-container">
     <div class="login-box">
-      <h2>Login</h2>
+      <h2>{{ $t('login.login') }}</h2>
 
       <form @submit.prevent="handleLogin">
-        <input v-model="form.email" type="email" placeholder="Email" required />
-        <input v-model="form.password" type="password" placeholder="Password" required />
+        <input v-model="form.email" type="email" :placeholder="$t('login.email')" required />
+        <input v-model="form.password" type="password" :placeholder="$t('login.pass')" required />
 
-        <button type="submit">Login</button>
+        <button type="submit">{{ $t('login.login') }}</button>
       </form>
 
-      <p class="register-link">
-        Don't have an account?
-        <router-link to="/register">Register</router-link>
+      <p class="link">
+        {{ $t('login.no-account') }}
+        <router-link class="router-link" to="/register">{{ $t('login.register') }}</router-link>
+      </p>
+      <p class="link">
+        {{ $t('login.return') }}
+        <router-link class="router-link" to="/">{{ $t('login.home') }}</router-link>
       </p>
     </div>
   </div>
@@ -55,15 +59,16 @@ const handleLogin = async () => {
   display: flex;
   justify-content: center;
   align-items: center;
-  background: #f5f5f5;
+  background-image: url(../assets/images/transalpina.jpg);
+  background-repeat: no-repeat;
 }
 
 .login-box {
-  background: white;
+  background: rgba(255,255,255,0.8);
   padding: 30px;
   width: 350px;
   border-radius: 8px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
 }
 
 .login-box h2 {
@@ -82,7 +87,7 @@ const handleLogin = async () => {
 .login-box button {
   width: 100%;
   padding: 12px;
-  background: #333;
+  background: #18520C;
   color: white;
   border: none;
   border-radius: 5px;
@@ -90,11 +95,15 @@ const handleLogin = async () => {
 }
 
 .login-box button:hover {
-  background: #111;
+  background: #042708;
 }
 
-.register-link {
+.link {
   text-align: center;
   margin-top: 15px;
+}
+
+.router-link{
+   text-decoration: underline;
 }
 </style>

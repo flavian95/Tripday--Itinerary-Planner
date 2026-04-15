@@ -30,6 +30,11 @@
     "promoDesc": "Discover the ultimate freedom in travel planning. TripDay takes your starting city, personal interests, and available time to craft personalized day trip recommendations just for you. Whether you're an outdoor enthusiast craving national parks, a history buff exploring monuments, or an art lover visiting galleries, our smart itinerary builder handles the heavy lifting. Get accurate travel times, optimized routes, and seamless planning tools to build your ultimate road trip from start to finish."
   },
 
+  "promoCategories": {
+    "title": "Plan Your Perfect Itinerary",
+    "desc": "No two travelers are the same, and your journey should reflect that. From the quiet serenity of mountain trails and spiritual retreats to the vibrant pulse of urban life and centuries of rich history, TripDay organizes the best of Romania to match your mood. Whether you're seeking a deep dive into culture or just a weekend of pure leisure, we’ve done the heavy lifting of sorting the best spots so you can focus on making memories."
+  },
+
   "footer": {
     "brand": "TripDay - Day Trip Itinerary Planning®",
     "home": "Home",
@@ -38,6 +43,66 @@
     "privacy": "Privacy Policy",
     "cookies": "Cookies Policy",
     "rights": "All rights reserved."
+  },
+
+  "dashboard": {
+    "myProfile": "My Profile",
+    "first-name": "First Name",
+    "last-name": "Last Name",
+    "email": "Email",
+    "phone": "Phone",
+    "show-pass": "Show Password",
+    "hide-pass": "Hide Password",
+    "current-pass": "Current Password",
+    "confirm-pass": "Confirm Password",
+    "new-pass": "New Password",
+    "update-profile": "Update Profile",
+    "changePassword": "Change Password",
+    "travelPrefs": "My Travel Preferences",
+    "prefCategory": "Preferred Category",
+    "prefLocation": "Prefered Location",
+    "catImportance": "Category Importance",
+    "important": "Important",
+    "not-important": "Not Important",
+    "savePreferences": "Save Preferences",
+    "select-cat": "Select a Category",
+    "select-loc": "Select a Location"
+  },
+
+  "categories": {
+    "Activity-Based": " Activity-Based",
+    "Culture and History": "Culture and History",
+    "Entertainment and Leisure": "Entertainment and Leisure",
+    "Food and Experience": "Food and Experience",
+    "Nature and Outdoors": "Nature and Outdoors",
+    "Relaxation and Wellness": "Relaxation and Wellness",
+    "Religious and Spiritual": "Religious and Spiritual",
+    "Sports and Events": "Sports and Events",
+    "Urban and City Attractions": "Urban and City Attractions"
+  },
+
+  "login": {
+    "login": "Login",
+    "email": "Email",
+    "pass": "Password",
+    "no-account": "Don't have an account?",
+    "register": "Register",
+    "return": "Return",
+    "home": "Home"
+  },
+
+  "register": {
+    "create-account": "Create Account",
+    "first-name": "First Name",
+    "last-name": "Last Name",
+    "email": "Email",
+    "phone": "Phone (optional)",
+    "pass": "Password",
+    "register": "Register",
+    "already-have-account": "Already have an account?",
+    "login": "Login",
+    "return" : "Return",
+    "home" : "Home"
   },
 
   "terms": {

@@ -63,7 +63,7 @@
 
 .btn-hero {
   padding: 12px 20px;
-  background: gray;
+  background: #18520C;
   color: white;
   border: none;
   border-radius: 0 2px 2px 0;
@@ -71,7 +71,7 @@
 }
 
 .btn-hero:hover{
-   background: #111;
+   background: #042708;
 }
 
 @media (max-width: 768px) {

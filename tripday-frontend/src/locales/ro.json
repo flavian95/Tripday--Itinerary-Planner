@@ -30,6 +30,11 @@
     "promoDesc": "Descoperă libertatea absolută în planificarea călătoriilor. TripDay folosește orașul tău de plecare, interesele personale și timpul disponibil pentru a-ți oferi recomandări personalizate pentru excursii de o zi. Indiferent dacă ești un pasionat de natură care caută parcuri naționale, un iubitor de istorie care explorează monumente sau un pasionat de artă, planificatorul nostru inteligent face toată treaba grea. Obține timpi exacți de călătorie, rute optimizate și instrumente perfecte pentru a-ți construi excursia ideală de la un capăt la altul."
   },
 
+  "promoCategories": {
+    "title": "Planifică-ți itinerariul perfect",
+    "desc": "Nu există doi călători la fel, iar călătoria ta ar trebui să reflecte acest lucru. De la liniștea potecilor montane și a locurilor spirituale, până la pulsul vibrant al vieții urbane și secole de istorie bogată, TripDay organizează ce e mai bun din România pentru a se potrivi stării tale. Fie că ești în căutarea unei incursiuni culturale sau doar a unui weekend plin de distracție, am făcut noi munca grea de sortare, astfel încât tu să te poți concentra doar pe amintirile pe care le vei crea."
+  },
+
   "footer": {
     "brand": "TripDay - Day Trip Itinerary Planning®",
     "home": "Acasă",
@@ -38,6 +43,66 @@
     "privacy": "Politica de Confidențialitate",
     "cookies": "Politica de Cookie-uri",
     "rights": "Toate drepturile rezervate."
+  },
+
+  "dashboard": {
+    "myProfile": "Profilul Meu",
+    "first-name": "Prenume",
+    "last-name": "Nume",
+    "email": "Email",
+    "phone": "Telefon",
+    "show-pass": "Afișează Parola",
+    "hide-pass": "Ascunde Parola",
+    "current-pass": "Parola Actuală",
+    "confirm-pass": "Confirmă Parola",
+    "new-pass": "Parolă Nouă",
+    "update-profile": "Actualizează Profilul",
+    "changePassword": "Schimbă Parola",
+    "travelPrefs": "Preferințe de Călătorie",
+    "prefCategory": "Categorie Preferată",
+    "prefLocation": "Locație Preferată",
+    "catImportance": "Importanța Categoriei",
+    "important": "Important",
+    "not-important": "Nu este important",
+    "savePreferences": "Salvează Preferințele",
+    "select-cat": "Selectează o categorie",
+    "select-loc": "Selectează o locație"
+  },
+
+  "categories": {
+    "Activity-Based": "Bazat pe Activități",
+    "Culture and History": "Cultură și Istorie",
+    "Entertainment and Leisure": "Divertisment și Relaxare",
+    "Food and Experience": "Mâncare și Experiențe",
+    "Nature and Outdoors": "Natură și Aer Liber",
+    "Relaxation and Wellness": "Relaxare și Wellness",
+    "Religious and Spiritual": "Religios și Spiritual",
+    "Sports and Events": "Sport și Evenimente",
+    "Urban and City Attractions": "Atracții Urbane"
+  },
+
+  "login": {
+    "login": "Autentificare",
+    "email": "Email",
+    "pass": "Parolă",
+    "no-account": "Nu ai un cont?",
+    "register": "Înregistrează-te",
+    "return": "Intoarce-te",
+    "home": "Acasă"
+  },
+
+    "register": {
+    "create-account": "Creează Cont",
+    "first-name": "Prenume",
+    "last-name": "Nume",
+    "email": "Email",
+    "phone": "Telefon (opțional)",
+    "pass": "Parolă",
+    "register": "Înregistrare",
+    "already-have-account": "Ai deja un cont?",
+    "login": "Autentificare",
+    "return" : "Intoarce-te",
+    "home" : "Acasă"
   },
 
   "terms": {

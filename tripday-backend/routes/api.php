@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\PreferenceController;
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
@@ -10,8 +11,10 @@ Route::post('/login', [AuthController::class, 'login']);
 Route::middleware('auth:sanctum')->group(function () {
      Route::post('/update-profile', [AuthController::class, 'updateProfile']);
      Route::post('/change-password', [AuthController::class, 'changePassword']);
-
      Route::post('/logout', [AuthController::class, 'logout']);
+
+     Route::get('/preferences', [PreferenceController::class, 'getPreferences']);
+     Route::post('/preferences', [PreferenceController::class, 'savePreferences']);
 });
 
 Route::get('/the-destinations', [HomeController::class, 'getTopDestinations']);

@@ -17,7 +17,7 @@
 <style>
 .features-container {
     max-width: 1200px;
-    margin: 40px auto; /* Centered and adds some space from the section above */
+    margin: 40px auto;
     padding: 0 20px;
 }
 
@@ -25,12 +25,12 @@
     display: flex;
     justify-content: space-around;
     padding: 40px;
-    background: #f9f9f9; /* Slightly lighter gray */
-    border-radius: 15px; /* Matches the "card" look of your other components */
+    background: #f9f9f9;
+    border-radius: 15px;
 }
 
 .feature {
-    flex: 1;           /* Makes all features take up equal space */
+    flex: 1;          
     text-align: center;
     padding: 0 20px;
 }
@@ -46,11 +46,10 @@
     line-height: 1.6;
 }
 
-/* Responsive: Stack columns on mobile */
 @media (max-width: 768px) {
     .features {
         flex-direction: column;
-        gap: 30px; /* Modern way to add space between flex items */
+        gap: 30px;
         padding: 30px 20px;
     }
 

@@ -8,6 +8,7 @@ import DashboardView from '../views/DashboardView.vue'
 import TermsView from '../views/TermsView.vue'
 import PrivacyView from '../views/PrivacyView.vue'
 import CookiesView from '../views/CookiesView.vue'
+import TripView from '../views/TripView.vue'
 
 const routes = [
   { path: '/', component: HomeView },
@@ -16,7 +17,8 @@ const routes = [
   { path: '/dashboard', component: DashboardView },
   { path: '/terms', component: TermsView },
   { path: '/privacy', component: PrivacyView },
-  { path: '/cookies', component: CookiesView }
+  { path: '/cookies', component: CookiesView },
+  { path: '/trip', component: TripView }
 ]
 
 const router = createRouter({

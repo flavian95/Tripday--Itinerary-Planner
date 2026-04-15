@@ -2,21 +2,26 @@
 <template>
   <div class="register-container">
     <div class="register-box">
-      <h2>Create Account</h2>
+      <h2>{{ $t('register.create-account') }}</h2>
 
       <form @submit.prevent="handleRegister">
-        <input v-model="form.firstName" type="text" placeholder="First Name" required />
-        <input v-model="form.lastName" type="text" placeholder="Last Name" required />
-        <input v-model="form.email" type="email" placeholder="Email" required />
-        <input v-model="form.phone" type="text" placeholder="Phone (optional)" />
-        <input v-model="form.password" type="password" placeholder="Password" required />
+        <input v-model="form.firstName" type="text" :placeholder="$t('register.first-name')" required />
+        <input v-model="form.lastName" type="text" :placeholder="$t('register.last-name')" required />
+        <input v-model="form.email" type="email" :placeholder="$t('register.email')" required />
+        <input v-model="form.phone" type="text" :placeholder="$t('register.phone')" />
+        <input v-model="form.password" type="password" :placeholder="$t('register.pass')" required />
 
-        <button type="submit">Register</button>
+        <button type="submit">{{ $t('register.register') }}</button>
       </form>
 
-      <p class="login-link">
-        Already have an account?
-        <router-link to="/">Login</router-link>
+      <p class="link">
+        {{ $t('register.already-have-account') }}
+        <router-link class="router-link" to="/login">{{ $t('register.login') }}</router-link>
+      </p>
+
+      <p class="link">
+        {{ $t('register.return') }}
+        <router-link class="router-link" to="/">{{ $t('register.home') }}</router-link>
       </p>
     </div>
   </div>
@@ -59,15 +64,16 @@ const handleRegister = async () => {
   display: flex;
   justify-content: center;
   align-items: center;
-  background: #f5f5f5;
+  background-image: url(../assets/images/transalpina.jpg);
+  background-repeat: no-repeat;
 }
 
 .register-box {
-  background: white;
+  background: rgba(255,255,255,0.8);
   padding: 30px;
   width: 350px;
   border-radius: 8px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
 }
 
 .register-box h2 {
@@ -86,7 +92,7 @@ const handleRegister = async () => {
 .register-box button {
   width: 100%;
   padding: 12px;
-  background: #333;
+  background: #18520C;
   color: white;
   border: none;
   border-radius: 5px;
@@ -94,11 +100,15 @@ const handleRegister = async () => {
 }
 
 .register-box button:hover {
-  background: #111;
+  background: #042708;
 }
 
-.login-link {
+.link {
   text-align: center;
   margin-top: 15px;
+}
+
+.router-link{
+   text-decoration: underline;
 }
 </style>
