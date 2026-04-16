@@ -105,6 +105,13 @@
     "home" : "Home"
   },
 
+  "trips": { 
+    "choose-city": "Choose A City",
+    "open-24/7": "Open 24/7",
+    "closed-today": "Closed today",
+    "all-destinations": "Find your Destination(s)" 
+  },
+
   "terms": {
     "title": "Terms and Conditions",
     "updated": "Last updated: April 28, 2026",

@@ -1,17 +1,48 @@
 <template>
   <div class="hero">
     <div class="overlay">
-        <div class="hero-container">
-      <h1 class="header">{{ $t('hero.explore') }}</h1>
+      <div class="hero-container">
+        <h1 class="header">{{ $t('hero.explore') }}</h1>
 
-      <div class="search-box">
-        <input class="hero-input" type="text" :placeholder="$t('hero.cityPlaceholder')" />
-        <button class="btn-hero">{{ $t('hero.search') }}</button>
-      </div>
+        <div class="search-box">
+          <input 
+            class="hero-input" 
+            list="location-list" 
+            v-model="selectedLocation" 
+            :placeholder="$t('hero.cityPlaceholder')" 
+          />
+          <datalist id="location-list">
+            <option v-for="loc in locations" :key="loc.Id" :value="loc.Name" />
+          </datalist>
+          
+          <button class="btn-hero" @click="handleSearch">{{ $t('hero.search') }}</button>
+        </div>
       </div>
     </div>
   </div>
 </template>
+
+
+<script setup>
+import { ref, onMounted } from 'vue';
+import { useRouter } from 'vue-router';
+import api from '../services/api';
+
+const router = useRouter();
+const locations = ref([]);
+const selectedLocation = ref('');
+
+onMounted(async () => {
+  const res = await api.get('/locations');
+  locations.value = res.data;
+});
+
+const handleSearch = () => {
+  if (selectedLocation.value) {
+    router.push({ name: 'Trips', query: { location: selectedLocation.value } });
+  }
+};
+</script>
 
 <style>
 

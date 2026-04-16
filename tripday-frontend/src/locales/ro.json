@@ -105,6 +105,13 @@
     "home" : "Acasă"
   },
 
+  "trips": { 
+    "choose-city": "Alege Un Oraș",
+    "open-24/7": "Deschis 24/7",
+    "closed-today": "Închis astăzi",
+    "all-destinations": "Găsește-ți destinația (Destinațiile)" 
+  },
+
   "terms": {
     "title": "Termeni și Condiții",
     "updated": "Ultima actualizare: 28 Aprilie 2026",

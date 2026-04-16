@@ -52,4 +52,9 @@ class Destination extends Model
     {
         return $this->belongsTo(Category::class, 'CategoryId', 'Id');
     }
+
+    public function openingHours()
+    {
+        return $this->hasMany(OpeningHour::class, 'DestinationId', 'Id');
+    }
 }

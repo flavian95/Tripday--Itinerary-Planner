@@ -9,7 +9,7 @@
 
     <PromoSection />
     
-    <TheDestinations />
+    <TheDestinations :limit="15" :redirect-on-select="true"/>
 
     <CategoriesPromoSection/>
 

@@ -2,7 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\HomeController;
+use App\Http\Controllers\DestinationController;
 use App\Http\Controllers\PreferenceController;
 
 Route::post('/register', [AuthController::class, 'register']);
@@ -17,4 +17,5 @@ Route::middleware('auth:sanctum')->group(function () {
      Route::post('/preferences', [PreferenceController::class, 'savePreferences']);
 });
 
-Route::get('/the-destinations', [HomeController::class, 'getTopDestinations']);
+Route::get('/destinations', [DestinationController::class, 'index']);
+Route::get('/locations', [DestinationController::class, 'getLocations']);

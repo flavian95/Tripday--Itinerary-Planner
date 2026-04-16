@@ -2,7 +2,7 @@
 <template>
   <section class="destinations">
     <div class="section-title">
-      <h2>{{ $t('top-destinations.title') }}</h2>
+      <h2>{{ $t(titleKey) }}</h2>
     </div>
 
     <div class="destinations-grid">
@@ -10,6 +10,7 @@
         v-for="dest in destinations" 
         :key="dest.Id" 
         class="destination-card"
+        @click="handleCardClick(dest)"
       >
         <div class="card-image">
           <div class="image-overlay"></div>
@@ -22,6 +23,23 @@
           <h3 class="card-name">
             {{ dest['Name_' + locale.charAt(0).toUpperCase() + locale.slice(1)] }}
           </h3>
+
+          <div v-if="showOpeningHours" class="hours-badge">
+            
+            <span v-if="['City', 'Nature', 'Park'].includes(dest.DestinationType)" class="open-always">
+              🕒 {{ $t('trips.open-24/7') }}
+            </span>
+
+            <span v-else-if="dest.opening_hours && dest.opening_hours.length > 0">
+              🕒 {{ formatTime(dest.opening_hours[0].OpenTime) }} - {{ formatTime(dest.opening_hours[0].CloseTime) }}
+            </span>
+
+            <span v-else class="closed">
+              🕒 {{ $t('trips.closed-today') }}
+            </span>
+
+          </div>
+
           <p class="card-desc">
             {{ dest['Description_' + locale.charAt(0).toUpperCase() + locale.slice(1)] }}
           </p>
@@ -33,25 +51,66 @@
 
 <script setup>
 import { useI18n } from 'vue-i18n'
-const { locale } = useI18n()
+import { useRouter } from 'vue-router'
 import { ref, onMounted } from 'vue'
 import api from '../services/api'
 
+const { locale } = useI18n()
+
+const router = useRouter()
+const emit = defineEmits(['select'])
+
+const props = defineProps({
+  limit: {
+    type: Number,
+    default: null 
+  },
+  titleKey: {
+    type: String,
+    default: 'top-destinations.title'
+  },
+  showOpeningHours: {
+    type: Boolean,
+    default: false
+  },
+  redirectOnSelect: {
+    type: Boolean,
+    default: false
+  }
+})
+
 const destinations = ref([])
 
-const fetchTopDestinations = async () => {
+const fetchDestinations = async () => {
   try {
-    const response = await api.get('/the-destinations')
+    const url = props.limit ? `/destinations?limit=${props.limit}` : '/destinations'
+    
+    const response = await api.get(url)
     destinations.value = response.data
   } catch (error) {
     console.error('Failed to fetch destinations:', error)
   }
 }
 
+const formatTime = (timeString) => {
+  if (!timeString) return '';
+  return timeString.substring(0, 5); 
+}
+
 onMounted(() => {
-  fetchTopDestinations()
+  fetchDestinations()
 })
+
+const handleCardClick = (destination) => {
+  if (props.redirectOnSelect) {
+    router.push('/trip') 
+  } else {
+    emit('select', destination)
+    console.log('Selected for trip generation:', destination.Name_En)
+  }
+}
 </script>
+
 
 <style scoped>
 .destinations {
@@ -145,11 +204,31 @@ onMounted(() => {
   font-size: 14px;
   color: #777;
   line-height: 1.5;
-  /* Line clamp to keep all cards the same height */
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+
+.hours-badge {
+  font-size: 13px;
+  color: #2c3e50;
+  background-color: #f8f9fa;
+  padding: 4px 8px;
+  border-radius: 4px;
+  display: inline-block;
+  margin-bottom: 10px;
+  font-weight: 500;
+  border: 1px solid #e9ecef;
+}
+
+.hours-badge .closed {
+  color: red;
+}
+
+.hours-badge .open-always {
+  color: #27ae60;
+  font-weight: 600;
 }
 
 @media (max-width: 1024px) {

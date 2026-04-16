@@ -18,7 +18,7 @@ const routes = [
   { path: '/terms', component: TermsView },
   { path: '/privacy', component: PrivacyView },
   { path: '/cookies', component: CookiesView },
-  { path: '/trip', component: TripView }
+  { path: '/trip', name: 'Trips', component: TripView }
 ]
 
 const router = createRouter({
