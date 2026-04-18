@@ -1,15 +1,31 @@
+
 <template>
   <div class="trip-search-bar">
-    <input 
-      type="text" 
-      list="trip-locations" 
-      v-model="currentSearch" 
-      @change="updateUrl"
-      :placeholder="$t('trips.choose-city')"
-    />
-    <datalist id="trip-locations">
-      <option v-for="loc in locations" :key="loc.Id" :value="loc.Name" />
-    </datalist>
+    <div class="search-group">
+      <input 
+        type="text" 
+        list="trip-locations" 
+        v-model="currentSearch" 
+        :placeholder="$t('trips.choose-city')"
+      />
+      <datalist id="trip-locations">
+        <option v-for="loc in locations" :key="loc.Id" :value="loc.Name" />
+      </datalist>
+    </div>
+
+    <div class="search-group slider-group">
+      <label>Max Travel Time: <strong>{{ maxHours }}h</strong></label>
+      <input 
+        type="range" 
+        min="1" 
+        max="6" 
+        v-model="maxHours" 
+      />
+    </div>
+
+    <button class="search-btn" @click="applyFilters">
+      🔍 Search
+    </button>
   </div>
 </template>
 
@@ -20,20 +36,37 @@ import api from '../services/api';
 
 const route = useRoute();
 const router = useRouter();
+
 const locations = ref([]);
 const currentSearch = ref(route.query.location || '');
+const maxHours = ref(Number(route.query.hours) || 2); 
 
 onMounted(async () => {
   const res = await api.get('/locations');
   locations.value = res.data;
+  
+  // Optional: If you pass the user's PreferredLocationId from the backend, 
+  // you could set currentSearch.value to that location's Name here if the URL is empty!
 });
 
-const updateUrl = () => {
-  router.push({ query: { ...route.query, location: currentSearch.value } });
+// Only update the URL when the button is clicked
+const applyFilters = () => {
+  if (!currentSearch.value) return; // Prevent searching without a city
+  
+  router.push({ 
+    query: { 
+      ...route.query, 
+      location: currentSearch.value,
+      hours: maxHours.value
+    } 
+  });
 };
 
 watch(() => route.query.location, (newVal) => {
-  currentSearch.value = newVal || '';
+  if (newVal) currentSearch.value = newVal;
+});
+watch(() => route.query.hours, (newVal) => {
+  if (newVal) maxHours.value = Number(newVal);
 });
 </script>
 
@@ -42,11 +75,40 @@ watch(() => route.query.location, (newVal) => {
   padding: 20px;
   display: flex;
   justify-content: center;
+  align-items: center;
+  gap: 30px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  margin-bottom: 30px;
 }
-.trip-search-bar input {
+.search-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.trip-search-bar input[type="text"] {
   padding: 10px;
   width: 300px;
   border: 2px solid #18520C;
   border-radius: 5px;
+}
+.slider-group label {
+  font-size: 14px;
+  color: #2c3e50;
+}
+.search-btn {
+  padding: 10px 24px;
+  background-color: #18520C;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  height: fit-content;
+  align-self: flex-end;
+  transition: background-color 0.2s;
+}
+.search-btn:hover {
+  background-color: #113a08;
 }
 </style>

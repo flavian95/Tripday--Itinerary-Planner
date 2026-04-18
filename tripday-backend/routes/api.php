@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DestinationController;
 use App\Http\Controllers\PreferenceController;
+use App\Http\Controllers\LocationController;
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
@@ -18,4 +19,4 @@ Route::middleware('auth:sanctum')->group(function () {
 });
 
 Route::get('/destinations', [DestinationController::class, 'index']);
-Route::get('/locations', [DestinationController::class, 'getLocations']);
+Route::get('/locations', [LocationController::class, 'index']);

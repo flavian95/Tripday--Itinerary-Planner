@@ -50,45 +50,56 @@
 </template>
 
 <script setup>
+
 import { useI18n } from 'vue-i18n'
-import { useRouter } from 'vue-router'
-import { ref, onMounted } from 'vue'
-import api from '../services/api'
+import { useRouter, useRoute } from 'vue-router'
+import { ref, onMounted, watch } from 'vue'
+import api from '../services/api' // Using your internal API service
 
 const { locale } = useI18n()
-
 const router = useRouter()
+const route = useRoute()
 const emit = defineEmits(['select'])
 
 const props = defineProps({
-  limit: {
-    type: Number,
-    default: null 
-  },
-  titleKey: {
-    type: String,
-    default: 'top-destinations.title'
-  },
-  showOpeningHours: {
-    type: Boolean,
-    default: false
-  },
-  redirectOnSelect: {
-    type: Boolean,
-    default: false
-  }
+  limit: { type: Number, default: null },
+  titleKey: { type: String, default: 'top-destinations.title' },
+  showOpeningHours: { type: Boolean, default: false },
+  redirectOnSelect: { type: Boolean, default: false }
 })
 
 const destinations = ref([])
 
+/**
+ * Fetches destinations from the backend.
+ * The backend now handles OSRM travel time filtering and 
+ * User Preference weighting.
+ */
 const fetchDestinations = async () => {
   try {
-    const url = props.limit ? `/destinations?limit=${props.limit}` : '/destinations'
+    // 1. Prepare base parameters
+    const params = new URLSearchParams();
     
-    const response = await api.get(url)
-    destinations.value = response.data
+    if (props.limit) {
+      params.append('limit', props.limit);
+    }
+
+    // 2. Append route query params (location, hours) if they exist
+    // This sends the search state to the Laravel backend
+    Object.keys(route.query).forEach(key => {
+      params.append(key, route.query[key]);
+    });
+
+    // 3. Construct the final URL string
+    const queryString = params.toString();
+    const url = queryString ? `/destinations?${queryString}` : '/destinations';
+    
+    // 4. Use your internal API wrapper
+    const response = await api.get(url);
+    destinations.value = response.data;
+    
   } catch (error) {
-    console.error('Failed to fetch destinations:', error)
+    console.error('Failed to fetch destinations:', error);
   }
 }
 
@@ -97,18 +108,32 @@ const formatTime = (timeString) => {
   return timeString.substring(0, 5); 
 }
 
-onMounted(() => {
-  fetchDestinations()
-})
-
 const handleCardClick = (destination) => {
   if (props.redirectOnSelect) {
     router.push('/trip') 
   } else {
     emit('select', destination)
-    console.log('Selected for trip generation:', destination.Name_En)
   }
 }
+
+/**
+ * WATCHER:
+ * When the user clicks the "Search" button in TripSearch, 
+ * the URL query changes. This watch detects that change and 
+ * re-fetches the list from the server.
+ */
+watch(
+  () => route.query, 
+  () => {
+    fetchDestinations();
+  }, 
+  { deep: true }
+)
+
+onMounted(() => {
+  fetchDestinations()
+})
+
 </script>
 
 
