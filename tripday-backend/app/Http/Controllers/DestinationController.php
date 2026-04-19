@@ -32,6 +32,25 @@ class DestinationController extends Controller
             $query->orderBy('PopularityScore', 'desc');
         }
 
+
+        if ($request->filled('env')) {
+            $env = $request->query('env');
+
+        switch ($env) {
+        case 'indoor':
+            $query->where('Indoor', 1)->where('Outdoor', 0);
+            break;
+
+        case 'outdoor':
+            $query->where('Indoor', 0)->where('Outdoor', 1);
+            break;
+
+        case 'both':
+        default:
+            break;
+        }
+        }
+
         $destinations = $query->get();
 
         // ==========================================
@@ -62,43 +81,61 @@ class DestinationController extends Controller
                 $osrmUrl = "https://router.project-osrm.org/table/v1/driving/{$coordString}?sources=0";
                 
                 try {
-                    // $response = Http::timeout(5)->get($osrmUrl);
+                    $response = Http::timeout(5)->get($osrmUrl);
 
-                    $response = Http::withOptions([
-                     'verify' => false
-                     ])->timeout(5)->get($osrmUrl);
+                    // $response = Http::withOptions([
+                    //  'verify' => false
+                    //  ])->timeout(5)->get($osrmUrl);
                     
                     if ($response->successful()) {
                         \Log::info('OSRM durations:', $response->json());
 
                         $durations = $response->json()['durations'][0]; 
                         // Array of times in seconds
-
-            
-
                         // Filter the collection based on OSRM times
                         // Note: $durations[0] is distance from origin to itself (0).
                         // Destinations start at index 1.
 
                         $destinations = $destinations->values();
 
-                        $filteredDestinations = $destinations->filter(function ($dest, $key) use ($durations, $maxSeconds)
-                         {
-                            $osrmIndex = $key + 1; 
-                            $travelTime = $durations[$osrmIndex];
+                        $filteredDestinations = collect();
 
-                            // OSRM returns null if no route is possible (e.g. across an ocean)
-                            if ($travelTime === null || $travelTime > $maxSeconds) {
-                                return false; 
-                            }
+                        foreach ($destinations as $index => $dest) {
+                          $osrmIndex = $index + 1;
 
-                            // Optional: Attach the accurate travel time to the model so Vue can display it!
-                            $dest->calculatedTravelTime = round($travelTime / 3600, 1); 
+                        if (!isset($durations[$osrmIndex])) {
+                             continue;
+                        }
+
+                        $travelTime = $durations[$osrmIndex];
+
+                        if ($travelTime === null || $travelTime > $maxSeconds) {
+                            continue;
+                        }
+
+                        $dest->calculatedTravelTime = round($travelTime / 3600, 1);
+                        $filteredDestinations->push($dest);
+                       }
+
+                        $destinations = $filteredDestinations->values();
+
+                        // $filteredDestinations = $destinations->filter(function ($dest, $key) use ($durations, $maxSeconds)
+                        //  {
+                        //     $osrmIndex = $key + 1; 
+                        //     $travelTime = $durations[$osrmIndex];
+
+                        //     // OSRM returns null if no route is possible (e.g. across an ocean)
+                        //     if ($travelTime === null || $travelTime > $maxSeconds) {
+                        //         return false; 
+                        //     }
+
+                        //     // Optional: Attach the accurate travel time to the model so Vue can display it!
+                        //     $dest->calculatedTravelTime = round($travelTime / 3600, 1); 
                             
-                            return true;
-                        })->values(); // Reset array keys
+                        //     return true;
+                        // })->values(); // Reset array keys
 
-                        $destinations = $filteredDestinations;
+                        // $destinations = $filteredDestinations;
                     }
                 } catch (\Exception $e) {
                     // Fallback to Haversine here if you want to be super safe when OSRM fails

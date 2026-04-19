@@ -109,7 +109,11 @@
     "choose-city": "Choose A City",
     "open-24/7": "Open 24/7",
     "closed-today": "Closed today",
-    "all-destinations": "Find your Destination(s)" 
+    "all-destinations": "Find your Destination(s)",
+    "max-travel-time": "Max Travel Time",
+    "dest-type": "Destination Type",
+    "search": "Search",
+    "cost-lvl": "Cost level"
   },
 
   "terms": {

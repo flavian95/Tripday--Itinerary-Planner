@@ -24,6 +24,11 @@
             {{ dest['Name_' + locale.charAt(0).toUpperCase() + locale.slice(1)] }}
           </h3>
 
+          <div class="cost-badge">
+            {{ $t('trips.cost-lvl') }}
+             {{ dest.AverageCostLevel }}/10
+          </div>
+
           <div v-if="showOpeningHours" class="hours-badge">
             
             <span v-if="['City', 'Nature', 'Park'].includes(dest.DestinationType)" class="open-always">
@@ -254,6 +259,18 @@ onMounted(() => {
 .hours-badge .open-always {
   color: #27ae60;
   font-weight: 600;
+}
+
+.cost-badge {
+  font-size: 13px;
+  color: #2c3e50;
+  background-color: #fff3cd;
+  padding: 4px 8px;
+  border-radius: 4px;
+  display: inline-block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  border: 1px solid #ffeeba;
 }
 
 @media (max-width: 1024px) {

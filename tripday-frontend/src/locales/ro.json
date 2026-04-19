@@ -109,7 +109,11 @@
     "choose-city": "Alege Un Oraș",
     "open-24/7": "Deschis 24/7",
     "closed-today": "Închis astăzi",
-    "all-destinations": "Găsește-ți destinația (Destinațiile)" 
+    "all-destinations": "Găsește-ți Destinația (Destinațiile)",
+    "max-travel-time": "Timp Maxim de Călătorie",
+    "dest-type": "Tipul destinației",
+    "search": "Căutare",
+    "cost-lvl": "Nivelul costurilor"
   },
 
   "terms": {

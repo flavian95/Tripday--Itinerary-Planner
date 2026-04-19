@@ -14,7 +14,7 @@
     </div>
 
     <div class="search-group slider-group">
-      <label>Max Travel Time: <strong>{{ maxHours }}h</strong></label>
+      <label>{{ $t('trips.max-travel-time') }}: <strong>{{ maxHours }}h</strong></label>
       <input 
         type="range" 
         min="1" 
@@ -23,8 +23,17 @@
       />
     </div>
 
+    <div class="search-group">
+     <label>{{ $t('trips.dest-type') }}</label>
+     <select v-model="environment">
+       <option value="both">Indoor & Outdoor</option>
+       <option value="indoor">Indoor only</option>
+       <option value="outdoor">Outdoor only</option>
+     </select>
+    </div>
+
     <button class="search-btn" @click="applyFilters">
-      🔍 Search
+      🔍 {{ $t('trips.search') }}
     </button>
   </div>
 </template>
@@ -40,6 +49,8 @@ const router = useRouter();
 const locations = ref([]);
 const currentSearch = ref(route.query.location || '');
 const maxHours = ref(Number(route.query.hours) || 2); 
+
+const environment = ref(route.query.env || 'both');
 
 onMounted(async () => {
   const res = await api.get('/locations');
@@ -57,7 +68,8 @@ const applyFilters = () => {
     query: { 
       ...route.query, 
       location: currentSearch.value,
-      hours: maxHours.value
+      hours: maxHours.value,
+      env: environment.value
     } 
   });
 };
@@ -67,6 +79,9 @@ watch(() => route.query.location, (newVal) => {
 });
 watch(() => route.query.hours, (newVal) => {
   if (newVal) maxHours.value = Number(newVal);
+});
+watch(() => route.query.env, (newVal) => {
+  environment.value = newVal || '';
 });
 </script>
 
@@ -110,5 +125,11 @@ watch(() => route.query.hours, (newVal) => {
 }
 .search-btn:hover {
   background-color: #113a08;
+}
+
+.trip-search-bar select {
+  padding: 10px;
+  border: 2px solid #18520C;
+  border-radius: 5px;
 }
 </style>
