@@ -32,7 +32,6 @@ class DestinationController extends Controller
             $query->orderBy('PopularityScore', 'desc');
         }
 
-
         if ($request->filled('env')) {
             $env = $request->query('env');
 
@@ -127,7 +126,6 @@ class DestinationController extends Controller
                         //     // OSRM returns null if no route is possible (e.g. across an ocean)
                         //     if ($travelTime === null || $travelTime > $maxSeconds) {
                         //         return false; 
-                        //     }
 
                         //     // Optional: Attach the accurate travel time to the model so Vue can display it!
                         //     $dest->calculatedTravelTime = round($travelTime / 3600, 1); 

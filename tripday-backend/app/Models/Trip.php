@@ -22,8 +22,8 @@ class Trip extends Model
         'StartLocationId',
         'StartLatitude',
         'StartLongitude',
-        'TravelRadiusKm',
         'TotalEstimatedMinutes',
+        'TotalTravelTime'
     ];
 
     protected function casts(): array
@@ -34,6 +34,7 @@ class Trip extends Model
             'StartLongitude' => 'float',
             'TravelRadiusKm' => 'float',
             'TotalEstimatedMinutes' => 'integer',
+            'TotalTravelTime' => 'integer'
         ];
     }
 
