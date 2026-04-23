@@ -17,22 +17,17 @@ class Trip extends Model
 
     protected $fillable = [
         'UserId',
-        'Title',
         'CreatedAt',
         'StartLocationId',
-        'StartLatitude',
-        'StartLongitude',
         'TotalEstimatedMinutes',
-        'TotalTravelTime'
+        'TotalTravelTime',
+        'DestinationId'
     ];
 
     protected function casts(): array
     {
         return [
             'CreatedAt' => 'datetime',
-            'StartLatitude' => 'float',
-            'StartLongitude' => 'float',
-            'TravelRadiusKm' => 'float',
             'TotalEstimatedMinutes' => 'integer',
             'TotalTravelTime' => 'integer'
         ];
@@ -46,10 +41,5 @@ class Trip extends Model
     public function startLocation()
     {
         return $this->belongsTo(Location::class, 'StartLocationId', 'Id');
-    }
-
-    public function tripDestinations()
-    {
-        return $this->hasMany(TripDestination::class, 'TripId', 'Id');
     }
 }

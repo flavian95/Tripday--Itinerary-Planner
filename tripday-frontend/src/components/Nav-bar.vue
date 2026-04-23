@@ -21,7 +21,7 @@
         </template>
 
         <template v-else>
-          <a href="#">{{ $t('navbar.myTrips') }}</a>
+          <router-link to="/my-trips">{{ $t('navbar.myTrips') }}</router-link>
           <router-link to="/dashboard">{{ $t('navbar.profile') }}</router-link>
           <a href="#" @click.prevent="handleLogout">{{ $t('navbar.logout') }}</a>
         </template>

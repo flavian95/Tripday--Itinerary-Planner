@@ -9,6 +9,7 @@ import TermsView from '../views/TermsView.vue'
 import PrivacyView from '../views/PrivacyView.vue'
 import CookiesView from '../views/CookiesView.vue'
 import TripView from '../views/TripView.vue'
+import MyTrips from '../views/MyTrips.vue'
 
 const routes = [
   { path: '/', component: HomeView },
@@ -18,7 +19,8 @@ const routes = [
   { path: '/terms', component: TermsView },
   { path: '/privacy', component: PrivacyView },
   { path: '/cookies', component: CookiesView },
-  { path: '/trip', name: 'Trips', component: TripView }
+  { path: '/trip', name: 'Trips', component: TripView },
+  { path: '/my-trips', component: MyTrips }
 ]
 
 const router = createRouter({
