@@ -23,7 +23,7 @@
       />
     </div>
 
-    <div class="search-group">
+    <div class="search-group search">
      <label>{{ $t('trips.dest-type') }}</label>
      <select v-model="environment">
        <option value="both">Indoor & Outdoor</option>
@@ -101,16 +101,23 @@ watch(() => route.query.env, (newVal) => {
   flex-direction: column;
   gap: 8px;
 }
+
 .trip-search-bar input[type="text"] {
   padding: 10px;
-  width: 300px;
+  max-width: 300px;
   border: 2px solid #18520C;
   border-radius: 5px;
 }
+
 .slider-group label {
   font-size: 14px;
   color: #2c3e50;
 }
+
+.slider-group{
+  max-width: 300px;
+}
+
 .search-btn {
   padding: 10px 24px;
   background-color: #18520C;
@@ -131,5 +138,23 @@ watch(() => route.query.env, (newVal) => {
   padding: 10px;
   border: 2px solid #18520C;
   border-radius: 5px;
+}
+
+
+@media (max-width: 800px){
+
+.trip-search-bar{
+  display: block;
+  gap: 50px !important;
+  }
+
+.search {
+  max-width: 300px;
+}
+
+.search-group {
+  margin: 10px 0;
+}
+
 }
 </style>
