@@ -4,13 +4,13 @@
   <div class="overlay">
   <div class="trips-page">
     <div class="header-section">
-      <h1>My Travel History</h1>
-      <p v-if="trips.length">{{ trips.length }} trips completed</p>
+      <h1>{{ $t('trips-history.travel-history') }}</h1>
+      <p v-if="trips.length">{{ trips.length }} {{ $t('trips-history.trips-completed') }}</p>
     </div>
     
     <div class="trips-grid">
       <div v-if="trips.length === 0" class="empty-state">
-        <p>No trips found. Time to start exploring!</p>
+        <p>{{ $t('trips-history.no-trips') }}</p>
       </div>
 
       <div v-else class="trip-card" v-for="trip in trips" :key="trip.Id">
@@ -23,7 +23,7 @@
           <div class="route-point">
             <span class="icon">📍</span>
             <div class="point-info">
-              <label>From</label>
+              <label>{{ $t('trips-history.from') }}</label>
               <p>{{ trip.start_location?.Name || 'Current Location' }}</p>
             </div>
           </div>
@@ -33,7 +33,7 @@
           <div class="route-point">
             <span class="icon">🏁</span>
             <div class="point-info">
-              <label>To</label>
+              <label>{{ $t('trips-history.to') }}</label>
               <p>{{ trip.destination?.Name_En || 'Destination' }}</p>
             </div>
           </div>
@@ -41,11 +41,11 @@
 
         <div class="trip-stats">
           <div class="stat-item">
-            <label>Visit Duration</label>
+            <label>{{ $t('trips-history.visit-duration') }}</label>
             <p>{{ trip.TotalEstimatedMinutes }}m</p>
           </div>
           <div class="stat-item">
-            <label>Travel Time </label>
+            <label>{{ $t('trips-history.travel-time') }}</label>
             <p>{{ trip.TotalTravelTime }}m</p>
           </div>
         </div>

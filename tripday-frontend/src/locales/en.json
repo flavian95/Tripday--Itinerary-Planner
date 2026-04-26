@@ -113,7 +113,21 @@
     "max-travel-time": "Max Travel Time",
     "dest-type": "Destination Type",
     "search": "Search",
-    "cost-lvl": "Cost level"
+    "cost-lvl": "Cost level",
+    "travel-time": "Travel Time",
+    "start-date" : "Start Date & Time:",
+    "visit-duration" : "Visit Duration:",
+    "travel-here" : "Travel Here"
+  },
+
+  "trips-history": { 
+    "travel-history": "My Travel History",
+    "trips-completed": "trips completed",
+    "no-trips" : "No trips found. Time to start exploring!",
+    "from" : "From",
+    "to" : "To",
+    "visit-duration" : "Visit Duration",
+    "travel-time" : "Travel Time"
   },
 
   "terms": {

@@ -83,14 +83,14 @@
           </p>
 
           <div class="expanded-info">
-            🚗 Travel time: 
+            🚗  {{ $t('trips.travel-time') }}
             <strong>
               {{ formatTravelTime(selectedDestination.calculatedTravelTime) }}
             </strong>
           </div>
 
           <div class="expanded-info">
-            ⏱ Max allowed travel time: 
+            ⏱ {{ $t('trips.max-travel-time') }}
             <strong>
              {{ maxTravelTime ? maxTravelTime + 'h' : 'N/A' }}
             </strong>
@@ -98,12 +98,12 @@
 
           <div class="travel-config">
             <div class="config-group">
-              <label>Start Date & Time:</label>
+              <label>{{ $t('trips.start-date') }}</label>
               <input type="datetime-local" v-model="startTime" class="time-picker" />
             </div>
 
             <div class="config-group">
-              <label>Visit duration:</label>
+              <label>{{ $t('trips.visit-duration') }}</label>
               <select v-model="visitDuration">
                 <option :value="selectedDestination.MinVisitMinutes">
                   {{ selectedDestination.MinVisitMinutes }} min
@@ -119,7 +119,7 @@
             <button
             class="primary-btn"
             @click.stop="travelHere">
-              Travel here
+              {{ $t('trips.travel-here') }}
             </button>
           </div>
         </div>

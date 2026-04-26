@@ -113,7 +113,21 @@
     "max-travel-time": "Timp Maxim de Călătorie",
     "dest-type": "Tipul destinației",
     "search": "Căutare",
-    "cost-lvl": "Nivelul costurilor"
+    "cost-lvl": "Nivelul costurilor",
+    "travel-time": "Timp de călătorie",
+    "start-date" : "Data și ora de începere:",
+    "visit-duration" : "Durata vizitei:",
+    "travel-here" : "Călătorește aici"
+  },
+
+  "trips-history": { 
+    "travel-history": "Istoria mea de călătorii",
+    "trips-completed": "călătorii finalizate",
+    "no-trips" : "Nu s-au găsit călătorii. E timpul să începem explorarea!",
+    "from" : "Din",
+    "to" : "La",
+    "visit-duration" : "Durata vizitei",
+    "travel-time" : "Timp de călătorie"
   },
 
   "terms": {
